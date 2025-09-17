@@ -1,0 +1,66 @@
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background-color: #f3e8ff; /* light lilac base */
+  position: relative;
+  overflow: hidden;
+  font-family: sans-serif;
+}
+
+/* soft gradient overlay */
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 20% 30%, rgba(255, 255, 200, 0.7), transparent 50%),
+              radial-gradient(circle at 80% 70%, rgba(200, 255, 220, 0.7), transparent 50%);
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+/* paw print shapes */
+.paw {
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  background: #d8b4fe; /* medium purple */
+  border-radius: 50% 50% 50% 30%;
+  transform: rotate(-20deg);
+  opacity: 0.8;
+}
+
+.paw::before,
+.paw::after {
+  content: "";
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  background: #d8b4fe;
+  border-radius: 50%;
+}
+
+.paw::before {
+  top: -20px;
+  left: 10px;
+}
+
+.paw::after {
+  left: 30px;
+  top: -20px;
+}
+
+/* place several paws around */
+.paw.one { top: 20%; left: 10%; transform: scale(1.2) rotate(-10deg); }
+.paw.two { top: 50%; left: 80%; transform: scale(0.9) rotate(15deg); }
+.paw.three { top: 75%; left: 20%; transform: scale(0.8) rotate(5deg); }
+.paw.four { top: 30%; left: 60%; transform: scale(1.1) rotate(-25deg); }
+
+/* optional: subtle noise texture for depth */
+body::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40'><filter id='noise'><feTurbulence type='fractalNoise' baseFrequency='0.8' result='noisy'/></filter><rect width='100%' height='100%' filter='url(%23noise)' opacity='0.05'/></svg>");
+  pointer-events: none;
+}

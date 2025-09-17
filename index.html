@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paw Pad Background</title>
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: #fdf2f8; /* soft pink base */
+  overflow: hidden;
+  position: relative;
+}
+
+/* main paw shape */
+.paw {
+  position: absolute;
+  width: 80px;
+  height: 70px;
+  background: currentColor;
+  border-radius: 50% 50% 45% 45%;
+  opacity: 0.8;
+  animation: float 20s linear infinite;
+}
+
+/* four little toe beans */
+.paw::before,
+.paw::after {
+  content: "";
+  position: absolute;
+  width: 28px;
+  height: 36px;
+  background: currentColor;
+  border-radius: 50%;
+}
+.paw::before { top: -28px; left: 4px; }
+.paw::after  { top: -28px; right: 4px; }
+
+.paw span {
+  content: "";
+  position: absolute;
+  width: 24px;
+  height: 34px;
+  background: currentColor;
+  border-radius: 50%;
+  top: -24px;
+}
+.paw span:first-child { left: 22px; }
+.paw span:last-child  { right: 22px; }
+
+/* different paw instances */
+.paw.one   { top: 20%; left: 10%; color: #f9a8d4; animation-duration: 18s; }
+.paw.two   { top: 50%; left: 70%; color: #fbcfe8; animation-duration: 22s; }
+.paw.three { top: 75%; left: 20%; color: #a5f3fc; animation-duration: 20s; }
+.paw.four  { top: 30%; left: 50%; color: #c4b5fd; animation-duration: 26s; }
+.paw.five  { top: 60%; left: 40%; color: #fdba74; animation-duration: 30s; }
+
+/* floating movement across screen */
+@keyframes float {
+  0%   { transform: translate(0,0) rotate(0deg); }
+  25%  { transform: translate(200px,-100px) rotate(15deg); }
+  50%  { transform: translate(400px,50px) rotate(-10deg); }
+  75%  { transform: translate(200px,150px) rotate(10deg); }
+  100% { transform: translate(0,0) rotate(0deg); }
+}
+</style>
+</head>
+<body>
+<header>
+    <h1>Diana's Shop</h1>
+</header>
+<main>
+    <h2>Taba paws</h2>
+    <p>Cute,soft taba cat paws purrsome colours</p>
+    <img src="./Images/taba-paw3.jpg" alt="">
+    <img src="./Images/taba-paw2.jpg" alt="">
+    
+    <h2>prise</h2>
+    <h3>€4.00 per one</h3>
+    <form action="">
+        <label for="">name <input type="text" placeholder="name"></label>
+        <label for="">your email <input type="email" placeholder="email"></label>
+        <label for=""></label>
+        <input type="password" placeholder="password">
+        <input type="tel" placeholder="telephone">
+        <input type="checkbox" placeholder="agre to private polisies">
+        <textarea name="" id="" placeholder="введи відгук"></textarea>
+<h3>Detail comment(optional)</h3>
+         <textarea name="" id="" placeholder="who told you about this site?"></textarea>
+         <textarea name="" id="" placeholder="What do you think I could improve?"></textarea>
+         <textarea name="" id="" placeholder="Will you recomend this site to others? yes/no"></textarea>
+        <button>send</button>
+        
+<div class="paw one"></div>
+<div class="paw two"></div>
+<div class="paw three"></div>
+<div class="paw four"></div>
+
+  <div class="paw one">
+    <span></span><span></span>
+  </div>
+  <div class="paw two">
+    <span></span><span></span>
+  </div>
+  <div class="paw three">
+    <span></span><span></span>
+  </div>
+  <div class="paw four">
+    <span></span><span></span>
+  </div>
+  <div class="paw five">
+    <span></span><span></span>
+  </div>
+</body>
+</html>
+
